@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como o time roda</title>
+<meta name="claude:search" content="Plano de produção de um time de agentes de IA de Marketing: a fila da madrugada em que cada agente roda em ordem, o que cada um entrega e para quem, o que o coordenador faz com os pareceres e um fluxograma que compara o trabalho de hoje, com aprovações humanas, a um cenário de autonomia. Feito primeiro para celular, com linha do tempo animada e abas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#E9EDF2;--card:#fff;--ink:#182433;--mut:#55606E;--ln:#D3D9E0;--soft:#F3F5F8;--nav:#182433;--wa:#E0A100;--wa-b:#FCEFC9;--wa-t:#6E4C00;--ok:#2E9E5B;--ok-b:#DDF2E5;--ok-t:#1A643C;--no:#D64545;--no-b:#FBE4E4;--no-t:#8E2020;--r:10px;--sh:0 1px 2px rgba(24,36,51,.06),0 2px 8px rgba(24,36,51,.05)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:72px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+[hidden]{display:none!important}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top{background:var(--nav);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
+.top b{font-size:15px;font-weight:700;line-height:1.2}
+.top small{display:block;font-size:12.5px;color:#B9C3D0}
+.badge{margin-left:auto;font-size:12px;font-weight:600;background:var(--wa-b);color:var(--wa-t);border-radius:99px;padding:4px 10px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--wa);animation:pul 1.6s infinite}
+@keyframes pul{50%{box-shadow:0 0 0 5px rgba(224,161,0,.18)}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 12px 32px}
+.tab{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:18px 4px 8px;max-width:24ch}
+.lead{margin:0 4px 14px;color:var(--mut);max-width:62ch}
+h2{font-size:18px;font-weight:700;margin:22px 4px 4px}
+.sub{font-size:14.5px;color:var(--mut);margin:0 4px 10px;max-width:62ch}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px}
+/* 10 segundos */
+.dez{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dez div{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:12px;border-top:3px solid var(--c,#1E3A8A)}
+.dez b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.dez span{font-size:13.5px;color:var(--mut)}
+/* linha do tempo */
+.play{display:flex;align-items:center;gap:10px;margin:12px 0 10px}
+.btn{border:0;border-radius:99px;background:var(--nav);color:#fff;font-weight:600;font-size:15px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ln)}
+.relogio{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tl{position:relative;padding-left:2px}
+.tl::before{content:"";position:absolute;left:78px;top:8px;bottom:8px;width:2px;background:var(--ln)}
+.tl .fio{position:absolute;left:78px;top:8px;width:2px;height:0;background:var(--nav);transition:height .6s ease}
+.ev{position:relative;display:grid;grid-template-columns:44px 46px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;transition:opacity .4s}
+.ev .h{font-size:13px;font-weight:700;color:var(--mut);padding-top:12px;text-align:right;font-variant-numeric:tabular-nums}
+.ev .av{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--c),var(--sh);overflow:hidden;position:relative;z-index:1;transition:transform .4s}
+.ev .av svg{width:100%;height:100%;display:block}
+.ev .tx{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:10px 12px;border-left:4px solid var(--c)}
+.ev .tx b{font-size:15px}
+.ev .tx p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.dep{display:inline-flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.pl{font-size:12px;font-weight:600;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.pl.c{background:color-mix(in srgb,var(--pc) 12%,#fff);color:color-mix(in srgb,var(--pc) 80%,#000)}
+.tl.rodando .ev{opacity:.4}.tl.rodando .ev.on{opacity:1}.tl .ev.on .av{transform:scale(1.12)}
+.ev.caio .av{box-shadow:0 0 0 3px var(--ok),var(--sh);display:grid;place-items:center;color:var(--ok)}
+.pq{display:grid;gap:8px}
+.pq div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:10px 12px;font-size:14.5px}
+.pq i{font-style:normal;font-weight:800;color:#fff;background:var(--nav);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+/* entregas */
+.ag{display:grid;gap:10px}
+.ac{background:#fff;border-radius:12px;box-shadow:var(--sh);overflow:hidden}
+.ac summary{list-style:none;display:flex;gap:12px;align-items:center;padding:12px;cursor:pointer;background:color-mix(in srgb,var(--c) 7%,#fff);border-top:5px solid var(--c)}
+.ac summary::-webkit-details-marker{display:none}
+.ac summary .av{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden}
+.ac summary .av svg{width:100%;height:100%}
+.ac summary b{display:block;font-size:16px}
+.ac summary small{color:var(--mut);font-size:13.5px}
+.ac summary .ch{margin-left:auto;transition:transform .3s}
+.ac[open] summary .ch{transform:rotate(180deg)}
+.ac .bd{padding:4px 14px 14px}
+.lin{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--soft);font-size:14.5px}
+.lin:last-child{border:0}
+.lin span{color:var(--mut);font-size:13px;font-weight:600}
+.para{display:flex;flex-wrap:wrap;gap:4px}
+.nunca{background:var(--no-b);color:var(--no-t);border-radius:8px;padding:8px 10px;font-size:13.5px;margin-top:8px}
+/* eros */
+.passos{counter-reset:p;display:grid;gap:8px}
+.passo{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:12px 12px 12px 50px;position:relative;font-size:14.5px}
+.passo::before{counter-increment:p;content:counter(p);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:#1E3A8A;color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.passo b{display:block;font-size:15px}
+.msg{background:#fff;border-radius:14px;box-shadow:var(--sh);padding:14px;font-size:14px;white-space:pre-wrap;line-height:1.55;border-left:5px solid #1E3A8A}
+.nota{font-size:12.5px;color:var(--mut);margin:6px 4px 0}
+/* cenários */
+.seg{display:flex;background:#fff;border-radius:99px;box-shadow:var(--sh);padding:4px;gap:4px;margin:6px 0 12px}
+.seg button{flex:1;border:0;background:none;border-radius:99px;padding:10px 8px;font-weight:600;font-size:14.5px;min-height:44px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--nav);color:#fff}
+.cols{display:grid;gap:14px}
+.col h3{margin:0 0 4px;font-size:16px}
+.col .cnt{font-size:13.5px;color:var(--mut);margin:0 0 10px}
+.flx{position:relative;display:grid;gap:0}
+.nd{position:relative;display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:10px;box-shadow:var(--sh);padding:10px 12px;border-left:4px solid var(--c,#94A3B8);font-size:14px;margin-bottom:22px;animation:in .45s ease both}
+.nd::after{content:"";position:absolute;left:24px;bottom:-22px;width:2px;height:22px;background:var(--ln)}
+.nd:last-child{margin-bottom:0}.nd:last-child::after{display:none}
+.nd .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c,#94A3B8) 14%,#fff);color:var(--c,#475569)}
+.nd b{display:block;font-size:14.5px}
+.nd p{margin:2px 0 0;color:var(--mut);font-size:13.5px}
+.nd.hum{--c:var(--wa);background:var(--wa-b)}
+.nd.hum b{color:var(--wa-t)}
+.nd.auto{--c:var(--ok);background:var(--ok-b)}
+.nd.auto b{color:var(--ok-t)}
+.nd .tg{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:1px 8px;margin-top:5px}
+.hum .tg{background:#fff;color:var(--wa-t)}.auto .tg{background:#fff;color:var(--ok-t)}
+.lg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.lg span{font-size:12.5px;font-weight:600;border-radius:99px;padding:3px 10px;background:#fff;box-shadow:var(--sh)}
+.lg .a{color:var(--ok-t)}.lg .h{color:var(--wa-t)}
+.porque{display:grid;gap:8px}
+.porque div{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:12px;font-size:14.5px;border-left:4px solid var(--c)}
+.porque b{display:block}
+/* ligar */
+.blk{display:grid;gap:8px}
+.bl{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:12px;font-size:14.5px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
+.bl .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--wa-b);color:var(--wa-t)}
+.bl.r .n{background:var(--no-b);color:var(--no-t)}.bl.g .n{background:var(--ok-b);color:var(--ok-t)}
+.bl b{display:block}.bl p{margin:3px 0 0;color:var(--mut);font-size:13.5px}.bl p em{font-style:normal;color:var(--ok-t);font-weight:600}
+.cron{display:grid;gap:6px}
+.cron div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center;background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:10px 12px;font-size:14px;border-left:4px solid var(--c)}
+.cron b{font-variant-numeric:tabular-nums}
+.cron code{font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.sim{background:var(--nav);color:#fff;border-radius:14px;padding:16px;margin-top:14px}
+.sim b{display:block;font-size:17px;margin-bottom:4px}
+.sim p{margin:0;color:#D3DAE3;font-size:14.5px}
+/* navegação */
+nav{position:fixed;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--mut)}
+nav button[aria-current=page]{color:var(--nav)}
+nav button[aria-current=page] svg{stroke:#2563EB}
+@media(min-width:760px){.dez{grid-template-columns:repeat(4,minmax(0,1fr))}.cols.dois{grid-template-columns:repeat(2,minmax(0,1fr))}.seg.so-cel{display:none}.cols.dois>[hidden]{display:block!important}}
+@media(min-width:992px){body{padding:0 0 0 248px}nav{top:0;bottom:0;right:auto;width:248px;height:auto;background:var(--nav);border:0;grid-template-columns:1fr;grid-auto-rows:52px;align-content:start;padding-top:70px}nav button{flex-direction:row;justify-content:flex-start;gap:12px;padding:0 22px;font-size:15px;color:#B9C3D0}nav button[aria-current=page]{color:#fff;background:rgba(255,255,255,.08)}.top{position:sticky}h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div><b>Como o time roda</b><small>Produção dos 6 agentes de Marketing</small></div><span class="badge"><i></i>Esperando seu sim</span></header>
+<main class="wrap">
+
+<section class="tab" id="t-mad">
+<h1>O time trabalha de madrugada e você recebe tudo junto às 7h</h1>
+<p class="lead">Cada agente roda numa fila, na ordem em que um precisa do outro. Ninguém espera você durante a noite: o que depende do seu sim fica pronto e entra numa mensagem só do Eros, por volta das 7h.</p>
+<div class="dez">
+<div style="--c:#6D28D9"><b>4h03</b><span>João abre a fila com os números</span></div>
+<div style="--c:#1E3A8A"><b>~7h</b><span>uma mensagem do Eros com os pareceres</span></div>
+<div style="--c:#EA580C"><b>6</b><span>agentes, de segunda a sexta</span></div>
+<div style="--c:#2E9E5B"><b>0</b><span>avisos no seu celular de madrugada</span></div>
+</div>
+<div class="play"><button class="btn" id="tocar"><svg class="i" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>Tocar a madrugada</button><span class="relogio" id="rel">4h00</span></div>
+<div class="tl" id="tl"><span class="fio" id="fio"></span></div>
+<h2>Por que antes eram horários espalhados</h2>
+<p class="sub">Não foi escolha de desenho, foi herança. Faz mais sentido como você disse.</p>
+<div class="pq">
+<div><i>1</i><span>O Estagiário (7h41) e o Briefing do Vini (11h34) nasceram antes do time, cada um no horário de trabalho de quem lia.</span></div>
+<div><i>2</i><span>O briefing usava a janela "12h de ontem a 12h de hoje", por isso saía ao meio dia.</span></div>
+<div><i>3</i><span>Espalhar evitava duas rotinas ao mesmo tempo. A fila da madrugada resolve isso melhor: uma termina, a outra começa.</span></div>
+</div>
+</section>
+
+<section class="tab" id="t-ent" hidden>
+<h1>Quem entrega o quê, e para quem</h1>
+<p class="lead">Os agentes não conversam ao vivo. Cada um deixa o trabalho escrito no Notion ou no Drive, e o próximo da fila lê. O parecer de cada um vai para o Eros, nunca direto para você, para você receber uma mensagem só.</p>
+<div class="ag" id="ag"></div>
+</section>
+
+<section class="tab" id="t-ero" hidden>
+<h1>O que o Eros faz com os pareceres</h1>
+<p class="lead">Eros é o último da fila. Ele não produz nem analisa: junta, confere, ordena e te entrega o que precisa de você.</p>
+<div class="passos">
+<div class="passo"><b>Confere quem rodou</b>Lê os 5 registros do dia no Drive. Quem não registrou até 6h41 aparece em Falhas, com o motivo.</div>
+<div class="passo"><b>Copia os pareceres</b>Cada registro tem uma seção PARECER assinada. Linhas que começam com URGENTE vão para o topo.</div>
+<div class="passo"><b>Monta a sua fila</b>Porta 1 (conceito), porta 2 ("ok essas"), propostas de verba da Jade, envio do briefing ao Vini e alertas da Dóris. Cada item com recomendação e o dado que a sustenta.</div>
+<div class="passo"><b>Desempata</b>Dois pedidos que brigam viram um item só, com a recomendação pelo efeito em contratos e custo por contrato.</div>
+<div class="passo"><b>Caça o que parou</b>Pedido sem "recebido" há 24h, resposta sua pendente há 48h, bloqueios.</div>
+<div class="passo"><b>Entrega e atualiza o painel</b>Posta a mensagem por volta das 7h e atualiza a página do Coordenador. Você responde pelo número e a sessão do canal executa.</div>
+</div>
+<h2>Como a mensagem das 7h fica</h2>
+<p class="sub">Formato fixo. Os números de cada dia vêm só da base do João.</p>
+<div class="msg">Marketing · DD/MM: N itens para você, P parados
+
+Ontem (base de DD/MM, Inteligência, só Meta)
+Clientes assinados · Contratos de mídia · Custo por contrato
+
+Para decidir
+1. [Porta 2] código: o que decidir. Recomendação. Dado.
+2. [Proposta do Tráfego] campanha: de R$ A para R$ B.
+3. [Envio] Briefing do Vini de hoje: enviar ao Vini?
+
+Pareceres do time
+João · Inteligência de Marketing (até 3 linhas)
+Dóris · Qualidade do Atendimento
+Jade · Tráfego Pago
+Paquito · Conteúdo
+Pickles · Diretor de Arte
+
+Responda pelo número: "1 ok essas, 2 não, 3 ok".
+Eros · Coordenador de Marketing</div>
+<p class="nota">Exemplo de formato, sem números reais.</p>
+</section>
+
+<section class="tab" id="t-cen" hidden>
+<h1>Hoje e com autonomia, lado a lado</h1>
+<p class="lead">O mesmo ciclo de um anúncio e de um post, do número ao aprendizado. Em âmbar, onde uma pessoa decide. Em verde, o que passaria a rodar sozinho, com regra.</p>
+<div class="lg"><span class="h">● Precisa de pessoa</span><span class="a">● Automático com regra</span><span>● Agente trabalhando</span></div>
+<div class="seg so-cel" role="group" aria-label="Cenário"><button id="b-hoje" aria-pressed="true">Hoje</button><button id="b-ideal" aria-pressed="false">Autonomia ideal</button></div>
+<div class="cols dois">
+<div class="col" id="c-hoje"><h3>Hoje, com o seu sim</h3><p class="cnt" id="n-hoje"></p><div class="flx" id="f-hoje"></div></div>
+<div class="col" id="c-ideal" hidden><h3>Autonomia ideal</h3><p class="cnt" id="n-ideal"></p><div class="flx" id="f-ideal"></div></div>
+</div>
+<h2>O que nunca fica sem pessoa, e por quê</h2>
+<p class="sub">Não é desconfiança dos agentes. São três paredes que nenhum ajuste de prompt derruba.</p>
+<div class="porque">
+<div style="--c:#D64545"><b>Dinheiro e campanha</b>Mexer em verba é gastar dinheiro do escritório. Uma rotina agendada não pode gastar nem mudar campanha sem você no momento: é regra da plataforma, além da D5.</div>
+<div style="--c:#D64545"><b>Publicar em nome do escritório</b>Post público e anúncio respondem à OAB (Provimento 205) e você é o responsável final. Publicação só acontece com o seu sim na hora.</div>
+<div style="--c:#D64545"><b>Falar em seu nome com pessoas</b>E-mail ao Vini, retorno aos SDRs e relatório ao Dr. Edimar saem em seu nome. Uma rotina sozinha não envia mensagem a outra pessoa.</div>
+</div>
+<h2>O que dá para soltar, e o que custa</h2>
+<div class="porque" id="soltar"></div>
+<p class="nota">Contagem de toques é estimativa minha para um dia com post e anúncio na fila.</p>
+</section>
+
+<section class="tab" id="t-lig" hidden>
+<h1>O que eu achei antes de ligar</h1>
+<p class="lead">Conferi cada rotina contra a madrugada. Quatro coisas quebrariam e já estão corrigidas nos prompts; as outras são riscos que eu acompanho.</p>
+<div class="blk" id="blk"></div>
+<h2>A fila que vou ligar</h2>
+<p class="sub">Segunda a sexta, horário de São Paulo. Minutos fora da hora cheia para não pegar fila do servidor.</p>
+<div class="cron" id="cron"></div>
+<h2>A troca das rotinas antigas</h2>
+<div class="blk">
+<div class="bl g"><span class="n">1</span><div><b>Ligo as 7 rotinas novas aqui</b><p>Seis agentes, com o Pickles em duas rodadas. Primeira madrugada: segunda 14/12.</p></div></div>
+<div class="bl g"><span class="n">2</span><div><b>Pauso o Estagiário e o Briefing do Vini antigos</b><p>Consigo ver as duas no canal principal. Pausar não apaga: volta com um toque se der errado.</p></div></div>
+<div class="bl"><span class="n">3</span><div><b>O que muda para o Vini</b><p>Hoje: 2 e-mails por dia (7h41 e 12h), todo dia. Depois: 1 e-mail com o link do briefing, em dias úteis, quando você der o ok na fila das 7h. A página do Briefing do Vini segue atualizada às 5h.</p></div></div>
+</div>
+<div class="sim"><b>Falta só o seu sim</b><p>Nada foi ligado nem pausado. Quando você disser sim, faço os passos acima e te conto o que mudou.</p></div>
+</section>
+</main>
+
+<nav id="nav"></nav>
+<script>
+/* Avatares ilustrados das personas do time, v2 (SVG). av(id, tamanho) */
+const AVT={
+coo:{c:"#1E3A8A",c2:"#3B5BC4",pele:"#EDBE98",ps:"#D49E77",cab:"#2B1D16",cab2:"#4A3326",olho:"#3A2A20",
+ roupa:'<path d="M18 112c3-17 15-27 38-29 23 2 35 12 38 29z" fill="#E9EEF8"/><path d="M18 112c3-17 15-27 33-29l5 12 5-12c18 2 30 12 33 29z" fill="#1E3A8A"/><path d="M50 84l6 11 6-11-6 4z" fill="#fff"/><path d="M56 95l-3.6 17h7.2z" fill="#C8102E"/><path d="M53.6 95h4.8l-1 4h-2.8z" fill="#A00D25"/><circle cx="76" cy="99" r="4.5" fill="#F2C94C"/><path d="M77.6 97.4l-1.1 2.7-2.7 1.1 1.1-2.7z" fill="#1E3A8A"/>',
+ cabelo:'<path d="M36 50c-2-17 7-27 21-27 13 0 22 8 21 24-2-5-6-8-11-9-6 4-17 6-27 4-2 2-3 5-4 8z" fill="url(#hc)"/><path d="M45 31c6-4 16-4 23 1-8-1-15 0-23-1z" fill="#fff" opacity=".18"/>'},
+int:{c:"#6D28D9",c2:"#9461F0",pele:"#C68A5E",ps:"#A86F47",cab:"#18110E",cab2:"#33241D",olho:"#1C1210",
+ roupa:'<path d="M18 112c3-17 15-27 38-29 23 2 35 12 38 29z" fill="#6D28D9"/><path d="M45 84c3 4 7 6 11 6s8-2 11-6l4 3c-4 6-9 9-15 9s-11-3-15-9z" fill="#5B21B6"/><rect x="68" y="94" width="14" height="11" rx="2" fill="#fff"/><path d="M71 103v-3M75 103v-6M79 103v-4" stroke="#6D28D9" stroke-width="1.8" stroke-linecap="round"/>',
+ cabelo:'<path d="M36 49c-2-16 7-26 21-26s22 9 20 25c-2-4-5-7-9-8-3-4-7-5-11-4-6 1-11 3-15 4-3 2-5 6-6 9z" fill="url(#hc)"/><path d="M47 29c5-3 13-3 18 0-6 0-12 1-18 0z" fill="#fff" opacity=".15"/><path d="M40 56c0 7 1 12 3 15M72 56c0 7-1 12-3 15" stroke="#18110E" stroke-width="3" opacity=".0"/>',
+ extra:'<rect x="42" y="50.5" width="12.5" height="9.5" rx="4" fill="#fff" fill-opacity=".18" stroke="#18110E" stroke-width="2.1"/><rect x="57.5" y="50.5" width="12.5" height="9.5" rx="4" fill="#fff" fill-opacity=".18" stroke="#18110E" stroke-width="2.1"/><path d="M54.5 54.5h3" stroke="#18110E" stroke-width="2.1"/>'},
+tra:{c:"#EA580C",c2:"#FB8A3C",pele:"#F3CDAA",ps:"#DDAE88",cab:"#9A4A24",cab2:"#C2683A",olho:"#3B2414",
+ roupa:'<path d="M18 112c3-17 15-27 38-29 23 2 35 12 38 29z" fill="#EA580C"/><path d="M44 85c3 6 7 9 12 9s9-3 12-9" fill="none" stroke="#fff" stroke-width="2.2" opacity=".85"/><circle cx="76" cy="100" r="6.5" fill="#fff"/><circle cx="76" cy="100" r="4" fill="none" stroke="#EA580C" stroke-width="1.8"/><circle cx="76" cy="100" r="1.4" fill="#EA580C"/>',
+ cabelo:'<path d="M33 66c-4-25 6-43 23-43s27 18 23 43c-1 5 0 10 3 14-8 2-13-2-14-9 3-11 3-21-1-28-7 3-17 3-25 1-4 7-4 17-1 27-1 7-6 11-14 9 3-4 5-9 6-14z" fill="url(#hc)"/><path d="M37 46c5-12 15-15 26-12-8 3-15 8-20 16z" fill="#C2683A"/><path d="M46 28c6-3 14-3 19 1-6 0-13 0-19-1z" fill="#fff" opacity=".2"/>',
+ brinco:'<circle cx="37" cy="65" r="2" fill="#F2C94C"/><circle cx="75" cy="65" r="2" fill="#F2C94C"/>'},
+con:{c:"#7A1F2B",c2:"#A8394A",pele:"#EFC4A2",ps:"#D7A783",cab:"#4E301F",cab2:"#6E4630",olho:"#3B2414",
+ roupa:'<path d="M18 112c3-17 15-27 38-29 23 2 35 12 38 29z" fill="#F4ECE4"/><path d="M18 112c3-15 12-24 26-28l12 28z" fill="#7A1F2B"/><path d="M94 112c-3-15-12-24-26-28l-12 28z" fill="#7A1F2B"/><path d="M68 97l12-7 2 3.4-12 7-3.4.5z" fill="#F2C94C"/><path d="M80 90l2 3.4 1.4-.8-2-3.4z" fill="#2B2B2B"/>',
+ cabelo:'<path d="M37 49c-3-14 6-24 19-24s22 10 19 24c-2-3-4-5-6-6-2 3-4 4-7 3-2 2-5 2-8 0-3 2-6 1-8-1-4 1-7 2-9 4z" fill="url(#hc)"/><circle cx="41" cy="35" r="6" fill="#4E301F"/><circle cx="49" cy="28.5" r="6.5" fill="#57372A"/><circle cx="59" cy="27" r="6.5" fill="#4E301F"/><circle cx="68" cy="31" r="6" fill="#57372A"/><circle cx="73" cy="39" r="5" fill="#4E301F"/><circle cx="52" cy="26" r="2.4" fill="#fff" opacity=".18"/>',
+ extra:'<path d="M74 41l6-11 3 1.6-6 11-3.6 1z" fill="#F2C94C" stroke="#4E301F" stroke-width=".8"/>'},
+da:{c:"#DB2777",c2:"#F0599E",pele:"#8A5636",ps:"#714428",cab:"#15100D",cab2:"#2A1F19",olho:"#120C09",
+ roupa:'<path d="M18 112c3-17 15-27 38-29 23 2 35 12 38 29z" fill="#1F1F24"/><path d="M38 112c2-13 8-21 18-24 10 3 16 11 18 24z" fill="#DB2777"/><path d="M46 86c3 3 6 4 10 4s7-1 10-4" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M76 92a7.5 7.5 0 1 0 0 13c1.7 0 2.2-1.5 1.3-2.6-.8-1 0-2.2 1.1-2.2h1.3a2.8 2.8 0 0 0 2.8-3c0-3-3.2-5.2-6.5-5.2z" fill="#fff"/><circle cx="72.6" cy="96.4" r="1.2" fill="#DB2777"/><circle cx="76.6" cy="94.8" r="1.2" fill="#F2C94C"/><circle cx="72.4" cy="100.6" r="1.2" fill="#2E9E5B"/>',
+ cabelo:'<path d="M37 51c-1-14 8-24 19-24s20 10 19 24c-3-4-6-6-10-7-7 3-17 3-23 0-2 2-4 4-5 7z" fill="url(#hc)"/><path d="M32 41c3-11 13-17 24-17s21 5 24 14c-6-3-14-5-24-5s-18 3-24 8z" fill="#DB2777"/><path d="M36 37c6-6 14-8 22-8-8 1-15 4-21 9z" fill="#fff" opacity=".25"/><circle cx="57" cy="23.5" r="3.2" fill="#B81E63"/>',
+ barba:'<path d="M40 62c1 12 8 20 16 20s15-8 16-20c-2 5-6 8-9 8-2-2-5-3-7-3s-5 1-7 3c-3 0-7-3-9-8z" fill="#15100D"/>'},
+qa:{c:"#0F766E",c2:"#2AA79C",pele:"#E5AC86",ps:"#CC926C",cab:"#7D7D84",cab2:"#A3A3AA",olho:"#3A2A20",
+ roupa:'<path d="M18 112c3-17 15-27 38-29 23 2 35 12 38 29z" fill="#0F766E"/><path d="M42 85c4 5 9 8 14 8s10-3 14-8l3 4c-4 6-10 10-17 10s-13-4-17-10z" fill="#F4F7F6"/><circle cx="56" cy="100" r="2" fill="#F2C94C"/>',
+ cabelo:'<path d="M34 58c-3-21 6-34 22-34s25 13 22 34c-3-9-7-14-12-16-6 3-15 4-23 3-4 3-7 8-9 13z" fill="url(#hc)"/><path d="M58 26c9 0 15 5 17 11-6-3-12-7-17-11z" fill="#B9B9C0"/><path d="M44 30c5-3 11-4 16-3-5 1-11 2-16 3z" fill="#fff" opacity=".3"/>',
+ extra:'<path d="M37 57a19 20 0 0 1 38 0" fill="none" stroke="#0B5A54" stroke-width="3.4"/><rect x="32.5" y="53" width="7" height="12" rx="3.5" fill="#0B5A54"/><rect x="72.5" y="53" width="7" height="12" rx="3.5" fill="#0B5A54"/><path d="M76 65c0 6-5 9-11 9" fill="none" stroke="#0B5A54" stroke-width="2.2"/><circle cx="64" cy="74" r="2.6" fill="#0B5A54"/>'}
+};
+let avN=0;
+function av(id,s){const a=AVT[id];if(!a)return"";const u="a"+id+(avN++);
+ return `<svg class="avt" viewBox="0 0 112 112" width="${s||56}" height="${s||56}" role="img" aria-hidden="true"><defs>`+
+ `<clipPath id="k${u}"><circle cx="56" cy="56" r="56"/></clipPath>`+
+ `<linearGradient id="b${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a.c2}"/><stop offset="1" stop-color="${a.c}"/></linearGradient>`+
+ `<radialGradient id="f${u}" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="${a.pele}"/><stop offset="1" stop-color="${a.ps}"/></radialGradient>`+
+ `<linearGradient id="h${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a.cab2}"/><stop offset="1" stop-color="${a.cab}"/></linearGradient>`+
+ `</defs><g clip-path="url(#k${u})"><rect width="112" height="112" fill="url(#b${u})"/><circle cx="18" cy="18" r="34" fill="#fff" opacity=".1"/><circle cx="100" cy="96" r="30" fill="#000" opacity=".08"/><g transform="translate(56 57) scale(1.12) translate(-56 -60)">`+
+ a.roupa+`<path d="M48 72h16v12c0 4.5-3.6 7-8 7s-8-2.5-8-7z" fill="${a.ps}"/><path d="M48 78c5 3 11 3 16 0v-4H48z" fill="#000" opacity=".1"/>`+
+ `<ellipse cx="38" cy="57" rx="3.6" ry="5.4" fill="${a.ps}"/><ellipse cx="74" cy="57" rx="3.6" ry="5.4" fill="${a.ps}"/>`+
+ `<path d="M37.5 54c0-13 8.3-22 18.5-22s18.5 9 18.5 22c0 12-8 23-18.5 23S37.5 66 37.5 54z" fill="url(#f${u})"/>`+
+ (a.barba||"")+(a.brinco||"")+a.cabelo.replace(/url\(#hc\)/g,`url(#h${u})`)+
+ `<path d="M44.5 48.2c2.4-1.7 5.6-1.8 8-.4M59.5 47.8c2.4-1.4 5.6-1.3 8 .4" stroke="${a.cab}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`+
+ `<ellipse cx="49" cy="55" rx="2.6" ry="3" fill="${a.olho}"/><ellipse cx="63" cy="55" rx="2.6" ry="3" fill="${a.olho}"/><circle cx="49.9" cy="54" r=".9" fill="#fff"/><circle cx="63.9" cy="54" r=".9" fill="#fff"/>`+
+ `<path d="M56 57c-1 3-2 5-2.5 6.3.8.7 2.6.9 4.4.3" fill="none" stroke="${a.ps}" stroke-width="1.6" stroke-linecap="round"/>`+
+ `<path d="M50 67c3.4 3.4 8.6 3.4 12 0" fill="none" stroke="${id==="da"?"#F2D6C9":"#8A3E2C"}" stroke-width="2.2" stroke-linecap="round"/>`+
+ `<ellipse cx="44.5" cy="62.5" rx="3.4" ry="2" fill="#E8735E" opacity=".22"/><ellipse cx="67.5" cy="62.5" rx="3.4" ry="2" fill="#E8735E" opacity=".22"/>`+
+ (a.extra||"")+`</g></g><circle cx="56" cy="56" r="55" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/></svg>`}
+</script>
+<script>
+{
+const IC={coo:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',int:'<path d="M5 20V11M10 20V5M15 20v-7M20 20V9"/>',tra:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',con:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',da:'<path d="M12 3a9 9 0 100 18c1.2 0 1.8-.9 1.4-2-.5-1.2.3-2.3 1.6-2.3H17a4 4 0 004-4c0-5-4-9.7-9-9.7z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',qa:'<path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/>',pes:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',cad:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',ok:'<path d="M5 12l4 4 10-10"/>',mad:'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>',ent:'<path d="M4 7h16M4 12h16M4 17h10"/>',flx:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>',pow:'<path d="M12 3v9"/><path d="M6.4 7.4a8 8 0 1011.2 0"/>',ch:'<path d="M6 9l6 6 6-6"/>'};
+const ico=(k,c)=>`<svg class="i" viewBox="0 0 24 24"${c?` style="color:${c}"`:''}>${IC[k]}</svg>`;
+const C={coo:'#1E3A8A',int:'#6D28D9',tra:'#EA580C',con:'#7A1F2B',da:'#DB2777',qa:'#0F766E'};
+const NM={coo:'Eros · Coordenador',int:'João · Inteligência',tra:'Jade · Tráfego Pago',con:'Paquito · Conteúdo',da:'Pickles · Diretor de Arte',qa:'Dóris · Qualidade'};
+const pl=(t,k)=>k?`<span class="pl c" style="--pc:${C[k]||k}">${t}</span>`:`<span class="pl">${t}</span>`;
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* linha do tempo */
+const EV=[
+{m:243,h:'4h03',k:'int',t:'João monta a base do dia',p:'Contratos, agendamentos, funil por campanha e voz do lead. Todos dependem dele.',d:[]},
+{m:263,h:'4h23',k:'qa',t:'Dóris lê todas as conversas dos SDRs de ontem',p:'O dia já está fechado. Não depende do João, só do Make.',d:[]},
+{m:281,h:'4h41',k:'tra',t:'Jade lê a conta Meta e cruza com a base',p:'Propostas de verba, pedido de criativo e a página do Estagiário.',d:['int']},
+{m:299,h:'4h59',k:'con',t:'Paquito escreve roteiros e o briefing',p:'Usa a voz do lead do João e o bloco do Tráfego da Jade. Atualiza a página do Briefing do Vini.',d:['int','tra']},
+{m:329,h:'5h29',k:'da',t:'Pickles prepara as peças',p:'Só dos roteiros que você já aprovou. Sem plano do Higgsfield, monta o pacote para o Vini.',d:['con']},
+{m:401,h:'6h41',k:'coo',t:'Eros junta os pareceres e monta sua fila',p:'Lê os registros de todos, ordena o que precisa de você e atualiza o painel.',d:['int','qa','tra','con','da']},
+{m:420,h:'7h',k:'caio',t:'Você recebe uma mensagem só',p:'Responde pelo número. A sessão do canal executa o que você aprovar. Às 14h13 o Pickles volta para juntar a revisão do Vini.',d:['coo']}];
+const tl=$('tl');
+tl.insertAdjacentHTML('beforeend',EV.map((e,i)=>`<div class="ev${e.k==='caio'?' caio':''}" id="ev${i}" style="--c:${C[e.k]||'#2E9E5B'}"><span class="h">${e.h}</span><span class="av">${e.k==='caio'?ico('pes'):av(e.k,46)}</span><div class="tx"><b>${e.t}</b><p>${e.p}</p>${e.d.length?`<div class="dep"><span class="pl">depende de</span>${e.d.map(k=>pl(NM[k].split(' · ')[0],k)).join('')}</div>`:''}</div></div>`).join(''));
+let tm=null;
+function hm(m){return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')}
+function tocar(){
+ clearInterval(tm);tl.classList.add('rodando');let m=240,i=0;const fio=$('fio');
+ document.querySelectorAll('.ev').forEach(e=>e.classList.remove('on'));
+ const passo=()=>{m+=3;$('rel').textContent=hm(m);
+  while(i<EV.length&&m>=EV[i].m){const e=$('ev'+i);e.classList.add('on');fio.style.height=(e.offsetTop+e.offsetHeight/2-8)+'px';if(innerWidth<760)e.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});i++}
+  if(m>=420){clearInterval(tm);setTimeout(()=>tl.classList.remove('rodando'),1800)}};
+ if(RM){m=417;passo();return}
+ tm=setInterval(passo,70);
+}
+$('tocar').addEventListener('click',tocar);
+
+/* entregas */
+const AGD=[
+{k:'int',r:'4h03',le:'Pro Juris, Make e conta Meta, só leitura',en:'Planilha "Base jornada do lead" no Drive, página da Inteligência e parecer',pa:[['Jade','tra'],['Paquito','con'],['Eros','coo']],nu:'Recomendar, decidir ou copiar dado pessoal de cliente.'},
+{k:'qa',r:'4h23',le:'100% das conversas dos SDRs do dia anterior no Make',en:'Doc do dia, página de supervisão e parecer com alertas',pa:[['Eros','coo'],['você, pela fila','#2E9E5B']],nu:'Falar com SDR ou com o Marcelo sem o seu sim.'},
+{k:'tra',r:'4h41',le:'Base do João e área Anúncios do Make',en:'Propostas de verba no Notion, pedido de criativo P01, medição de anúncios, página do Estagiário e bloco do Tráfego',pa:[['Paquito','con'],['Eros','coo'],['página pública','#55606E']],nu:'Mexer na conta de anúncio.'},
+{k:'con',r:'4h59',le:'Pedidos do Notion, base do João, Instagram pelo vidIQ, radar jurídico na web',en:'Roteiros com checagem OAB, briefing do dia, página do Briefing do Vini e rascunho do e-mail ao Vini',pa:[['Pickles','da'],['Eros','coo'],['Vini, depois do seu ok','#55606E']],nu:'Publicar, enviar ou marcar aprovação.'},
+{k:'da',r:'5h29 e 14h13',le:'Pedidos com conceito aprovado',en:'Pacote para o Vini ou peças no Drive, rascunho do post no vidIQ e página do Diretor de Arte. À tarde, só posta se houver peça para o seu ok essas.',pa:[['Vini, pelo Notion','#55606E'],['Eros','coo']],nu:'Publicar ou usar rosto e voz de pessoa real.'},
+{k:'coo',r:'6h41',le:'Registros e pareceres de todos, pedidos, decisões e suas respostas no canal',en:'A mensagem das 7h e o painel do Coordenador',pa:[['você','#2E9E5B']],nu:'Decidir no seu lugar ou executar o que depende de aprovação.'}];
+$('ag').innerHTML=AGD.map((a,i)=>`<details class="ac" style="--c:${C[a.k]}"${i===0?' open':''}><summary><span class="av">${av(a.k,44)}</span><span><b>${NM[a.k]}</b><small>roda às ${a.r}</small></span><span class="ch">${ico('ch')}</span></summary><div class="bd"><div class="lin"><span>Lê</span><div>${a.le}</div></div><div class="lin"><span>Entrega</span><div>${a.en}</div></div><div class="lin"><span>Vai para</span><div class="para">${a.pa.map(p=>pl(p[0],p[1])).join('')}</div></div><div class="nunca">Nunca faz: ${a.nu}</div></div></details>`).join('');
+
+/* cenários */
+const A=(k,t,p)=>({ty:'ag',k,t,p}),Hm=(t,p,g)=>({ty:'hum',t,p,g}),Au=(t,p,g)=>({ty:'auto',t,p,g});
+const HOJE=[A('int','João monta a base','4h03, todo dia útil'),A('tra','Jade lê a conta e propõe verba','Cruza mídia com contratos'),Hm('Você aprova a verba e aplica na conta','Item na fila das 7h','D5'),A('tra','Jade abre pedido de criativo','Quando o gatilho P1 dispara'),A('con','Paquito escreve o roteiro e checa OAB','Verde, amarelo ou vermelho'),Hm('Porta 1: você aprova conceito e roteiro','Item na fila das 7h','D4'),A('da','Pickles monta o pacote para o Vini','Higgsfield sem plano'),Hm('Vini monta e revisa as peças','Pelo Notion','D11 e D23'),Hm('Porta 2: você dá ok essas','Em lote','D11'),Hm('Post: publicado no seu ok. Anúncio: você sobe','Sessão do canal publica o post','D5'),A('tra','Jade mede em 7 e 30 dias','Custo por consulta e por contrato'),A('con','Paquito guarda o aprendizado','Base criativa'),Hm('Você libera o e-mail do briefing ao Vini','Item na fila das 7h','regra da plataforma')];
+const IDEAL=[A('int','João monta a base','4h03, todo dia útil'),A('tra','Jade lê a conta e propõe verba','Cruza mídia com contratos'),Hm('Verba em lote: uma resposta sua, aplicada dentro de um teto','Precisa de acesso de escrita na Meta','continua seu'),A('tra','Jade abre pedido de criativo','Quando o gatilho P1 dispara'),A('con','Paquito escreve o roteiro e checa OAB','Verde, amarelo ou vermelho'),Au('Porta 1 automática com OAB verde e tema do calendário','Amarelo ou vermelho continua com você','mudar D4'),Au('Pickles gera as imagens sozinho','Com o plano básico do Higgsfield','custo do plano'),Au('Vini revisa só o que foge do molde','Peça no molde aprovado segue direto','mudar D11'),Hm('Porta 2: um ok essas por dia','Você vê a peça pronta, uma vez','continua seu'),Hm('Post: publicado no seu ok. Anúncio: você sobe','Publicação pública e dinheiro','continua seu'),A('tra','Jade mede em 7 e 30 dias','Custo por consulta e por contrato'),A('con','Paquito guarda o aprendizado','Base criativa'),Au('Vini lê o briefing direto na página às 5h','Sem e-mail para liberar','sem mudar regra')];
+const nd=n=>n.ty==='ag'?`<div class="nd" style="--c:${C[n.k]}"><span class="ic">${ico(n.k)}</span><div><b>${n.t}</b><p>${n.p}</p></div></div>`:`<div class="nd ${n.ty}"><span class="ic">${ico(n.ty==='hum'?'cad':'ok')}</span><div><b>${n.t}</b><p>${n.p}</p><span class="tg">${n.g}</span></div></div>`;
+const cont=L=>{const h=L.filter(n=>n.ty==='hum').length,a=L.filter(n=>n.ty==='auto').length;return `${h} pontos com pessoa${a?`, ${a} soltos com regra`:''}`};
+$('f-hoje').innerHTML=HOJE.map(nd).join('');$('f-ideal').innerHTML=IDEAL.map(nd).join('');
+$('n-hoje').textContent=cont(HOJE)+'. Cerca de 5 respostas suas por dia.';$('n-ideal').textContent=cont(IDEAL)+'. Cerca de 3 respostas suas por dia.';
+const sc=w=>{$('b-hoje').setAttribute('aria-pressed',w==='hoje');$('b-ideal').setAttribute('aria-pressed',w==='ideal');$('c-hoje').hidden=w!=='hoje';$('c-ideal').hidden=w!=='ideal'};
+$('b-hoje').addEventListener('click',()=>sc('hoje'));$('b-ideal').addEventListener('click',()=>sc('ideal'));
+const SOL=[['#2E9E5B','Porta 1 automática','Você passa a ver o roteiro só pronto, na porta 2. Protege com OAB verde e calendário da semana aprovado na segunda. Pede mudar a D4.'],['#2E9E5B','Imagens pelo Higgsfield','As peças deixam de esperar o Vini montar. Custa o plano básico, que hoje recusa gerar no grátis (D23).'],['#2E9E5B','Vini só nas exceções','Menos olho humano em peça de molde. Risco de marca baixo se o molde estiver aprovado. Pede mudar a D11.'],['#2E9E5B','Briefing só na página','Some o item de envio da sua fila. O Vini precisa abrir a página, que já é o que ele faz com o Estagiário.'],['#E0A100','Verba em lote','Continua sendo você, mas numa resposta. Pede acesso de escrita na Meta pela sessão do canal e mudar a D5.']];
+$('soltar').innerHTML=SOL.map(s=>`<div style="--c:${s[0]}"><b>${s[1]}</b>${s[2]}</div>`).join('');
+
+/* ligar */
+const BL=[['r','Janela do Paquito não fechava às 5h','Era "12h de ontem a 12h de hoje".','Agora vai da última edição publicada até a rodada. Segunda cobre o fim de semana.'],['r','Dia 1 do mês ficava sem período','"Do dia 1 até ontem" dá vazio no dia 1.','No dia 1, João usa o mês anterior inteiro.'],['r','E-mail ao Vini não sai sozinho','Uma rotina agendada não envia mensagem em seu nome.','Paquito deixa o rascunho pronto e o envio entra na fila das 7h.'],['r','As imagens do e-mail dependiam do Chrome','O gerador antigo roda no canal principal; aqui não existe Chrome.','E-mail curto com o link da página, como o do Estagiário.'],['','Seu silêncio do app vai até 8h','A mensagem chega por volta das 7h, mas o aviso no celular pode esperar até 8h.','Se quiser o aviso às 7h, dá para mudar o silêncio no canal principal.'],['','Todos rodam na mesma sessão, em fila','Se o João atrasar, os outros esperam. Isso protege a ordem.','Eros tem 1h12 de folga depois do Pickles.'],['','Se a sessão do canal for trocada, as rotinas param','Elas apontam para esta sessão, como nos testes.','O sinal é não chegar mensagem às 7h. Eu reaponto.'],['','Páginas públicas atualizadas sem você','Estagiário e Briefing do Vini são públicas.','Se a edição for recusada, o agente avisa no parecer e não tenta outro caminho.'],['','Feriados','A fila roda igual em feriado.','Fica para a primeira otimização.'],['','Duração real de cada rodada','Os testes só mostram a hora de entrega, não quanto cada um levou.','Meço na primeira semana e ajusto os intervalos.']];
+$('blk').innerHTML=BL.map((b,i)=>`<div class="bl ${b[0]||''}${b[0]?'':''}"><span class="n">${i+1}</span><div><b>${b[1]}</b><p>${b[2]} <em>${b[3]}</em></p></div></div>`).join('');
+const CR=[['int','4h03','João · Inteligência','3 4 * * 1-5'],['qa','4h23','Dóris · Qualidade','23 4 * * 1-5'],['tra','4h41','Jade · Tráfego Pago','41 4 * * 1-5'],['con','4h59','Paquito · Conteúdo','59 4 * * 1-5'],['da','5h29','Pickles · produção','29 5 * * 1-5'],['coo','6h41','Eros · Coordenador','41 6 * * 1-5'],['da','14h13','Pickles · tarde','13 14 * * 1-5']];
+$('cron').innerHTML=CR.map(c=>`<div style="--c:${C[c[0]]}"><b>${c[1]}</b><span>${c[2]}<br><code>${c[3]}</code></span></div>`).join('');
+
+/* navegação */
+const TB=[['mad','Madrugada','mad'],['ent','Entregas','ent'],['ero','Eros','coo'],['cen','Cenários','flx'],['lig','Ligar','pow']];
+$('nav').innerHTML=TB.map(t=>`<button data-t="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
+function ir(t,push){if(!TB.some(x=>x[0]===t))t='mad';document.querySelectorAll('.tab').forEach(s=>s.hidden=s.id!=='t-'+t);document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(push)history.replaceState(null,'','#'+t);scrollTo(0,0)}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ir(b.dataset.t,true)});
+addEventListener('hashchange',()=>ir(location.hash.slice(1)));
+ir(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
